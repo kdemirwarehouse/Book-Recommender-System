@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// Without this, a deployment would look healthy but show no books.
+if (process.env.VERCEL && !URL.canParse(process.env.API_URL ?? "")) {
+  throw new Error("Set API_URL to the full address of the API, including https://");
+}
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },

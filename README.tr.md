@@ -30,5 +30,5 @@ gizlendi ve ilk on önerinin bunları ne kadar bulduğu ölçüldü.
 | En popüler kitaplar | 0,031 | 0,024 |
 | Projenin ilk modeli (Öklid KNN) | 0,014 | 0,009 |
 
-Teknik ayrıntılar, geliştirme komutları, sınırlar ve kaynaklar [İngilizce README](README.md)
+Teknik ayrıntılar, geliştirme ve yayına alma adımları, sınırlar ve kaynaklar [İngilizce README](README.md)
 dosyasındadır.

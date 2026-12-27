@@ -80,6 +80,29 @@ npm run dev
 After changing the API, run `uv run python scripts/export_openapi.py` in `backend` and
 `npm run generate:api` in `frontend`.
 
+## Deploy
+
+The API runs on [Railway](https://railway.com) and the site on [Vercel](https://vercel.com).
+
+1. Create the API service described in `.railway/railway.ts`, then give it a public address. Use
+   the [Railway CLI](https://docs.railway.com/cli):
+
+   ```bash
+   npm install --prefix .railway
+   railway login
+   railway init --name shelfmate
+   railway config plan
+   railway config apply
+   railway domain --service api
+   ```
+
+2. Import the repository in Vercel. Set the root directory to `frontend` and `API_URL` to the
+   Railway address, including `https://`.
+
+Both then deploy every push to `main`. Railway does not read `.railway/` on a push, so run
+`railway config apply` again after changing it. The API sleeps while nobody uses it, which makes
+the first request after a break slower.
+
 ## Limits
 
 - The ratings were collected in 2004, so newer books are missing.
