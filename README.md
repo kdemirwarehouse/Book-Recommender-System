@@ -1,41 +1,96 @@
-# End-to-End-Book-Recommender-System
+# Shelfmate
 
-## Workflow
+[![CI](https://github.com/kdemirwarehouse/Book-Recommender-System/actions/workflows/ci.yml/badge.svg)](https://github.com/kdemirwarehouse/Book-Recommender-System/actions/workflows/ci.yml)
 
-- config.yaml
-- entity
-- config/configuration.py
-- components
-- pipeline
-- main.py
-- app.py
+[Türkçe](README.tr.md)
 
-## How to run?
+Put books you love on a shelf and get suggestions learned from readers with similar taste.
+The site is in Turkish and English, and every shelf has a link you can share.
 
-### STEPS:
+![A shelf with five books and the suggestions for it](docs/img/shelf.png)
 
-Clone the repository
+## Run it
+
+With Docker:
 
 ```bash
-https://github.com/kdemirwarehouse/Book-Recommender-System.git
+git clone https://github.com/kdemirwarehouse/Book-Recommender-System.git
+cd Book-Recommender-System
+docker compose up --build
 ```
 
-### STEP 01 - Create a conda environment after opening the repository
+Open <http://localhost:3000>. The first build also trains the model, which takes about a minute.
+
+## Does it work?
+
+Models are compared on 1,412 readers they never saw in training. Part of each reader's books is
+hidden, and the score shows how well the first ten suggestions find them.
+
+| Model | Recall@10 | NDCG@10 |
+| --- | --- | --- |
+| **EASE (served)** | **0.132** | **0.111** |
+| Most popular books | 0.031 | 0.024 |
+| This project's first model (Euclidean KNN) | 0.014 | 0.009 |
+
+EASE was chosen over cosine similarity on a separate group of validation readers. The first model
+is measured on the same catalog as the others, not on the smaller one it originally used. The
+scores cover the ranking before the site limits each author to two suggestions.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Book-Crossing ratings] --> B[Training pipeline]
+    B --> C[Model files]
+    C --> D[FastAPI]
+    D --> E[Next.js]
+```
+
+- **Data:** editions of one book are merged, disliked books are dropped, and books with fewer than
+  20 readers are left out. This leaves 5,562 books and 16,764 readers.
+- **Model:** [EASE](https://arxiv.org/abs/1905.03375), reduced to the 30 strongest neighbours of
+  each book. It is stored as JSON and NumPy arrays, not pickles.
+- **API:** FastAPI, with documentation at `/docs`.
+- **Site:** Next.js, TypeScript and Tailwind CSS. API types are generated from the OpenAPI schema.
+
+## Develop
+
+You need [uv](https://docs.astral.sh/uv/) and Node.js 22 or newer.
 
 ```bash
-conda create -n books python=3.7.10 -y
+cd backend
+uv sync
+uv run shelfmate-train
+uv run uvicorn --factory shelfmate.api.app:create_app --reload
 ```
 
 ```bash
-conda activate books
+cd frontend
+npm install
+npm run dev
 ```
 
-### STEP 02 - install the requirements
+| Check | Backend | Frontend |
+| --- | --- | --- |
+| Lint | `uv run ruff check .` | `npm run lint` |
+| Types | `uv run mypy` | `npm run typecheck` |
+| Tests | `uv run pytest` | `npm test` |
+| End to end | | `npm run build && npm run e2e` |
 
-```bash
-pip install -r requirements.txt
-```
+After changing the API, run `uv run python scripts/export_openapi.py` in `backend` and
+`npm run generate:api` in `frontend`.
 
-```bash
-streamlit run app.py
-```
+## Limits
+
+- The ratings were collected in 2004, so newer books are missing.
+- Most books are in English, and few are in Turkish.
+- Cover images load from Amazon. Books without one get a plain cover.
+
+## Credits
+
+- Data: Book-Crossing dataset, collected by Cai-Nicolas Ziegler (*Improving Recommendation Lists
+  Through Topic Diversification*, WWW 2005).
+- The first version followed
+  [entbappy's tutorial project](https://github.com/entbappy/ML-Based-Book-Recommender-System).
+
+The code is under the [MIT licence](LICENSE). The dataset has its own terms.
