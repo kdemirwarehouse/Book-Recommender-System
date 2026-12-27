@@ -1,0 +1,7 @@
+*
+!backend
+!data/raw
+backend/.venv
+backend/artifacts
+**/__pycache__
+**/.*_cache
