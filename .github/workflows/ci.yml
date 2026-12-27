@@ -91,10 +91,25 @@ jobs:
       - if: failure()
         run: docker compose logs
 
+  railway:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .railway
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .railway/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+
   # Merges Dependabot's minor and patch updates once every other job has passed.
   # Workflow files are excluded, because GITHUB_TOKEN may not change them.
   automerge:
-    needs: [backend, frontend, e2e, docker]
+    needs: [backend, frontend, e2e, docker, railway]
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:

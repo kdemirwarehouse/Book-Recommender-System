@@ -24,6 +24,14 @@ updates:
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
 
+  - package-ecosystem: npm
+    directory: /.railway
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      railway:
+        update-types: [minor, patch]
+
   - package-ecosystem: docker
     directories: [/backend, /frontend]
     schedule: { interval: weekly }
