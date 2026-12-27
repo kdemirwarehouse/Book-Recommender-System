@@ -1,6 +1,6 @@
 # Shelfmate
 
-[English](README.md)
+**[Siteyi aç](https://shelfmate-beta.vercel.app)** | [English](README.md)
 
 Sevdiğin kitapları rafa koy, benzer zevke sahip okurlardan öğrenilen önerileri gör.
 Site Türkçe ve İngilizce çalışır, her rafın paylaşılabilir bir bağlantısı vardır.

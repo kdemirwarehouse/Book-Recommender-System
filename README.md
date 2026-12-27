@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kdemirwarehouse/Book-Recommender-System/actions/workflows/ci.yml/badge.svg)](https://github.com/kdemirwarehouse/Book-Recommender-System/actions/workflows/ci.yml)
 
-[Türkçe](README.tr.md)
+**[Open the site](https://shelfmate-beta.vercel.app)** | [Türkçe](README.tr.md)
 
 Put books you love on a shelf and get suggestions learned from readers with similar taste.
 The site is in Turkish and English, and every shelf has a link you can share.
