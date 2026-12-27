@@ -84,6 +84,10 @@ jobs:
         run: |
           curl -fsS http://localhost:3000/en | grep -q Shelfmate
           curl -fsS "http://localhost:3000/api/v1/books?q=1984" | grep -q Orwell
+      - name: Check that the API listens on the port in PORT
+        run: |
+          docker compose run -d -e PORT=9000 -p 9000:9000 api
+          curl -fsS --retry 10 --retry-delay 2 --retry-all-errors http://localhost:9000/health
       - if: failure()
         run: docker compose logs
 
