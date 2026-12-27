@@ -1,0 +1,14 @@
+{
+  "name": "shelfmate-railway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "railway": "^3.26.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
