@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "python -m uv run --no-sync uvicorn --factory shelfmate.api.app:create_app --port 8100",
+        "uv run --no-sync uvicorn --factory shelfmate.api.app:create_app --port 8100",
       cwd: "../backend",
       url: "http://127.0.0.1:8100/health",
     },
